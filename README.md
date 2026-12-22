@@ -51,11 +51,11 @@ $code = 'C:\path\to\your-codebase'  # Change this to the Git repository root
 & (Join-Path $bmad 'link-bmad.ps1') -Codebase $code
 ```
 
-Run step 2 once per codebase. The script checks that the shared skills exist,
-that the target is a Git checkout, and that `.devin/skills` does not already
-exist. It refuses to replace an existing directory or link. If PowerShell
-blocks unsigned scripts, review the script and run it with a process-only
-execution-policy override:
+Run step 2 for each codebase. The script checks that the shared skills exist
+and that the target is a Git checkout. It is safe to rerun when `.devin/skills`
+already points to this checkout, but never replaces a different directory or
+link. If PowerShell blocks unsigned scripts, review the script and run it with
+a process-only execution-policy override:
 
 ```powershell
 $script = Join-Path $bmad 'link-bmad.ps1'
@@ -131,7 +131,7 @@ then pull them.
 
 | Symptom | What to check |
 | --- | --- |
-| `Already exists: ...\.devin\skills` | The script will not replace an existing directory or junction. Inspect it first; keep any other skills it contains. |
+| `Already exists: ...\.devin\skills` | The directory or junction points somewhere else. Inspect it first; the script will not replace it. |
 | `Not a Git codebase` | Pass the path to a local Git checkout, preferably its repository root. |
 | `Shared skills not found` | Verify that `$bmad` points to a complete clone of this repository on `develop`. |
 | Skills do not appear in Devin | Check the `Test-Path` command above, then reopen the codebase or start a new chat. |
